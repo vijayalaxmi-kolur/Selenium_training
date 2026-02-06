@@ -1,0 +1,15 @@
+from selenium import webdriver
+import time
+opts=webdriver.ChromeOptions()
+opts.add_experimental_option('detach',True)
+driver=webdriver.Chrome(opts)
+driver.get('https://demowebshop.tricentis.com/register')
+time.sleep(2)
+reg=driver.find_element('xpath',"//a[text()='Register']")
+print(reg.location)
+print(reg.rect)
+print(reg.size)
+gender=driver.find_element('xpath',"//label[text()='Gender:']")
+print(gender.location)
+print(gender.size)
+print(gender.rect)
